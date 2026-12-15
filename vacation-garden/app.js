@@ -182,8 +182,8 @@
       ${sceneHTML(S.garden.plant, c.stage, S.garden.hidden, c.count, c.total)}
       <div class="card" style="margin-top:12px">
         <div class="row sb"><span class="stage-badge">${c.stage}단계 · ${STAGE_NAMES[c.stage]}</span><span class="small">${PLANTS[S.garden.plant].name}</span></div>
-        <div class="progress"><i style="width:${Math.min(100, Math.round(c.count / c.total * 100))}%"></i></div>
-        <div class="small"><b>${c.count}</b> / ${c.total}일 인증 ${c.stage < 7 ? `· 다음 단계까지 <b>${next}일</b>` : '· 모두 자랐어요!'}</div>
+        <div class="progress"><i style="width:${Math.min(100, Math.round(c.count / growthGoal(c.total) * 100))}%"></i></div>
+        <div class="small"><b>${c.count}</b> / ${growthGoal(c.total)}일 인증 ${c.stage < 7 ? `· 다음 단계까지 <b>${next}일</b>` : '· 모두 자랐어요!'}</div>
       </div>
       ${c.missed.length ? `<div class="alert">빠진 날이 <b>${c.missed.length}일</b> 있어요. 보충 인증을 하면 식물이 더 자라요.<br><button class="btn sm warn" style="margin-top:8px" data-tab="days">보충하러 가기</button></div>` : ''}
       ${cta}

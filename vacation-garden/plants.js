@@ -1,5 +1,9 @@
 /* 식물 그래픽(SVG)과 정원 아이템 정의 */
 
+// 식물이 완성되는 인증 일수 (기간이 이보다 짧으면 기간 전체)
+const GROWTH_DAYS = 40;
+const growthGoal = total => Math.min(GROWTH_DAYS, Math.max(1, total));
+
 const STAGE_NAMES = ['씨앗', '새싹', '떡잎', '줄기', '잎이 무성', '꽃봉오리', '활짝 핌', '풍성한 완성'];
 // 전체 인증일수 대비 단계 도달 비율
 const STAGE_FRACS = [0, 0.03, 0.12, 0.25, 0.4, 0.6, 0.8, 1.0];
@@ -29,6 +33,7 @@ const ITEMS = [
 ];
 
 function stageThresholds(total) {
+  total = growthGoal(total);
   return STAGE_FRACS.map((f, i) => (i === 0 ? 0 : Math.max(i, Math.ceil(total * f))));
 }
 function stageFor(count, total) {
@@ -38,6 +43,7 @@ function stageFor(count, total) {
   return s;
 }
 function itemUnlockCount(item, total) {
+  total = growthGoal(total);
   return Math.max(1, Math.ceil(total * item.frac));
 }
 
